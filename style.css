@@ -51,11 +51,11 @@ h3 span, h4 { color: #8b1518; }
   justify-content: space-between;
   padding: 30px 30px;
 }
-.banner img { width: 550px; height: 340px; object-fit: cover; box-shadow: 0 3px 8px #999; }
+.banner img { width: 600px; height: 340px; object-fit: cover; box-shadow: 0 3px 8px #999; }
 
 .question {
   position: relative;
-  width: 440px;
+  width: 500px;
   height: 340px;
   padding: 8px 20px;
   background-image: url("form_bg.jpg");
@@ -170,3 +170,265 @@ textarea {
 
 /* Footer */
 .footer { height: 50px; background: #555; border-top: 10px solid #7a0f12; }
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        justify-content: center;
+    }
+
+    .header > a {
+        width: 50%;
+    }
+
+    .nav a {
+        font-size: 14px;
+        padding: 12px 10px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .banner,
+    .question {
+        width: 100%;
+    }
+
+    .banner img {
+        height: auto;
+        max-height: 340px;
+    }
+
+    .question {
+        min-height: 340px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 25px;
+    }
+
+    .certificates {
+        grid-column: 1 / -1;
+        border-left: none !important;
+        border-top: 1px solid #ddd;
+        padding-top: 20px;
+    }
+
+    .content {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .right .follow,
+    .right .social {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    /* Header */
+    .header {
+        flex-direction: column;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .header > a {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .call-title {
+        font-size: 15px;
+    }
+
+    .call-number {
+        font-size: 32px;
+    }
+
+    .call-text {
+        font-size: 12px;
+    }
+
+    /* Navigation */
+    .nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav a {
+        width: 100%;
+        border-bottom: 1px solid #ffffff30;
+        font-size: 15px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 15px;
+    }
+
+    .banner img {
+        width: 100%;
+        height: auto;
+    }
+
+    .question {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .tag {
+        font-size: 15px;
+    }
+
+    .question h2 {
+        font-size: 19px;
+        padding-top: 30px;
+        text-align: center;
+    }
+
+    .question h2 span {
+        font-size: 24px;
+    }
+
+    .intro {
+        font-size: 13px;
+    }
+
+    /* Form */
+    .fields {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .inputs label {
+        justify-content: space-between;
+        font-size: 12px;
+    }
+
+    .inputs input {
+        width: 70%;
+        height: 30px;
+    }
+
+    .confidential {
+        align-self: center;
+    }
+
+    .confidential img {
+        width: 130px;
+    }
+
+    textarea {
+        height: 90px;
+    }
+
+    .form-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .form-bottom .btn {
+        justify-content: center;
+        width: 100%;
+        font-size: 12px;
+    }
+
+    /* Features */
+    .features {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        gap: 20px;
+    }
+
+    .col {
+        padding: 15px 5px;
+    }
+
+    .col + .col {
+        border-left: none;
+        border-top: 1px solid #ddd;
+    }
+
+    .certificates {
+        grid-column: auto;
+    }
+
+    /* Main content */
+    .content {
+        grid-template-columns: 1fr;
+        padding: 20px 15px;
+        gap: 25px;
+    }
+
+    .left,
+    .main,
+    .right {
+        width: 100%;
+        grid-column: auto;
+    }
+
+    .main h1 {
+        font-size: 20px;
+    }
+
+    .right {
+        display: block;
+    }
+
+    .widget {
+        margin-bottom: 20px;
+    }
+
+    .social {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .footer {
+        height: 40px;
+    }
+
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+
+    .call-number {
+        font-size: 27px;
+    }
+
+    .question h2 {
+        font-size: 17px;
+    }
+
+    .inputs label {
+        font-size: 10px;
+    }
+
+    .btn {
+        font-size: 11px;
+    }
+
+}
