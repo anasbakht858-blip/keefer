@@ -114,7 +114,7 @@ textarea {
   resize: none;
   font-family: inherit;
 }
-.form-bottom { display: flex; justify-content: space-between; align-items: center; margin: 8px 26px; font-size: 12px; }
+.form-bottom { display: flex; justify-content: space-between; align-items: center; margin: 8px 26px; font-size: 14px; }
 
 /* Buttons */
 .btn {
@@ -127,12 +127,12 @@ textarea {
   font: bold 14px Arial, sans-serif;
   padding: 10px 14px;
   cursor: pointer;
-  box-shadow: 0 2px 4px #888;
+  box-shadow: 2px 6px 4px #888;
 }
 .btn:hover { background: #650000; }
 .btn.small { font-size: 12px; padding: 5px 10px; }
 .btn.tiny { font-size: 11px; padding: 3px 8px; }
-.btn-line { border-top: 1px solid #bbb; text-align: right; padding-right: 20px; margin-top: 10px; }
+.btn-line { border-top: 2px solid #bbb; text-align: right; padding-right: 20px; margin-top: 10px; }
 
 /* Three columns */
 .features {
@@ -148,7 +148,7 @@ textarea {
 .dui p { margin-bottom: 12px; }
 .box + .box { border-top: 1px solid #ddd; margin-top: 12px; padding-top: 12px; }
 .text { flex: 1; }
-.badges { display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; }
+.badges { display: flex; justify-content: space-around; align-items: center; margin: 10px 20px 0 0; }
 
 .break { display: block; height: 1px; background: #aaa; margin: 20px 0; }
 
@@ -177,7 +177,7 @@ textarea {
 .widget h3 { font-size: 18px; }
 .widget .btn-line { padding-right: 10px; }
 .badge { margin: 0 auto 18px; }
-.follow { text-align: center; border-bottom: 1px solid #bbb; padding-bottom: 8px; }
+.follow { text-align: center; border-bottom: 8px solid #212020; padding-bottom: 8px; }
 .social { display: flex; justify-content: space-between; padding: 5px 4px; }
 
 /* Footer */
