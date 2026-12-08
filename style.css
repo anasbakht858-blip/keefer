@@ -16,17 +16,27 @@ h3 { font-size: 19px; line-height: 1.2; color: #444; margin-bottom: 8px; }
 h3 span, h4 { color: #8b1518; }
 
 .page {
-  width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
   background: #fff;
+}
+
+img{
+  max-width: 100%;
+    height: auto;
 }
 
 /* Header */
 .header {
+  width: 100%;
+  height: auto;
   display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
   justify-content: space-between;
   align-items: center;
-  height: 140px;
+  min-height: 140px;
   padding: 0 40px 0 0;
 }
 .call { text-align: center; }
@@ -37,6 +47,7 @@ h3 span, h4 { color: #8b1518; }
 /* Navigation */
 .nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   padding-right: 15px;
   background: linear-gradient(#901a1a, #650000);
@@ -49,14 +60,14 @@ h3 span, h4 { color: #8b1518; }
   display: flex;
   gap: none;
   justify-content: space-between;
-  padding: 30px 30px;
+  padding: 40px 45px;
 }
-.banner img { width: 600px; height: 340px; object-fit: cover; box-shadow: 0 3px 8px #999; }
+.banner img { width: 590px; height: 360px; object-fit: cover; box-shadow: 0 3px 8px #999; }
 
 .question {
   position: relative;
   width: 500px;
-  height: 340px;
+  height: 360px;
   padding: 8px 20px;
   background-image: url("form_bg.jpg");
   background-size: cover;
@@ -70,12 +81,12 @@ h3 span, h4 { color: #8b1518; }
   left: 0;
   background: #8b1518;
   color: #fff;
-  font: bold 20px Georgia, serif;
-  padding: 5px 8px;
+  font: bold 22px Georgia, serif;
+  padding: 8px 8px;
 }
-.question h2 { margin-left: 162px; font: bold 20px/1.3 Arial, sans-serif; }
-.question h2 span { color: #17365d; font-size: 28px; }
-.intro { margin: 8px 0; font-size: 14px; }
+.question h2 { margin-left: 180px; font: bold 24px/1.3 Arial, sans-serif; }
+.question h2 span { color: #17365d;  font-size: 32px; font-weight: bold; }
+.intro { margin: 8px 0; font-size: 18px; }
 
 .fields { display: flex; justify-content: space-between; align-items: center; }
 .inputs label {
@@ -91,18 +102,19 @@ h3 span, h4 { color: #8b1518; }
 
 .confidential{
   transform: rotate(15deg);
+  margin-right: 30px;
 }
 
 textarea {
-  width: 100%;
-  height: 60px;
+  width: 430px;
+  height: 70px;
   margin-top: 5px;
-  padding: 6px;
+  padding: 6px ;
   border: 1px solid #aaa;
   resize: none;
   font-family: inherit;
 }
-.form-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; }
+.form-bottom { display: flex; justify-content: space-between; align-items: center; margin: 8px 26px; font-size: 12px; }
 
 /* Buttons */
 .btn {
