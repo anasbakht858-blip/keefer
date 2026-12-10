@@ -1,63 +1,86 @@
+/* =================================
+   1. BASIC SETTINGS
+================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  background: #666;
+  background: #fff;               /* white page, no grey sides */
   font-family: "Open Sans", Arial, sans-serif;
   font-size: 13px;
   line-height: 1.45;
   color: #333;
 }
 
-a { text-decoration: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Images shrink to fit their box and never stretch out of shape */
 img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 h3 { font-size: 19px; line-height: 1.2; color: #444; margin-bottom: 8px; }
 h3 span, h4 { color: #8b1518; }
 
-.page { width: 100%; max-width: 1200px; margin: auto; background: #fff; }
+/* Content is centred and never wider than 1200px.
+   Change 1200px here to make the whole page wider or narrower. */
+.header, .nav-inner, .hero, .features, .content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
 
-/* ---------- Header ---------- */
+/* =================================
+   2. HEADER
+================================= */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  min-height: 120px;
-  padding: 10px 30px 10px 0;
+  gap: 20px;
+  padding: 10px 30px;
 }
-.header > a { flex: 0 1 450px; min-width: 0; }
-.call { text-align: center; }
-.call-title { color: #8b1518; font-weight: bold; font-size: clamp(14px, 2vw, 19px); letter-spacing: 2px; border-bottom: 2px solid #666; }
-.call-number { font-size: clamp(30px, 4.4vw, 42px); font-weight: bold; line-height: 1.2; color: #222; }
-.call-text { font-weight: bold; font-size: clamp(12px, 1.5vw, 15px); letter-spacing: 1px; }
+.logo { flex: 0 1 450px; min-width: 0; }   /* logo can shrink on small screens */
 
-/* ---------- Navigation ---------- */
-.nav {
+.call { text-align: center; }
+.call-title {
+  color: #8b1518;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-bottom: 2px solid #666;
+}
+.call-number { font-size: 42px; font-weight: bold; line-height: 1.2; color: #222; }
+.call-text { font-size: 15px; font-weight: bold; letter-spacing: 1px; }
+
+/* =================================
+   3. NAVIGATION
+================================= */
+.nav { background: linear-gradient(#901a1a, #650000); }   /* full-width red bar */
+.nav-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  padding-right: 15px;
-  background: linear-gradient(#901a1a, #650000);
+  padding: 0 15px;
 }
 .nav a { color: #fff; font-size: 15px; padding: 11px 12px; }
 .nav a:hover, .nav a.active { background: #666; }
 
-/* ---------- Banner and form ---------- */
+/* =================================
+   4. BANNER + QUESTION FORM
+================================= */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.19fr) minmax(0, 1fr);
-  align-items: stretch;
+  /* minmax(0, ...) lets columns shrink so nothing overflows */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 16px;
   padding: 30px;
 }
-.banner { align-self: start; }
-.banner img { width: 100%; height: auto; box-shadow: 0 3px 8px #999; }
+
+/* The banner fills the same height as the form: no empty gap under it */
+.banner { box-shadow: 0 3px 8px #999; }
+.banner img { width: 100%; height: 100%; object-fit: cover; }
 
 .question {
   position: relative;
-  min-width: 0;
-  padding: 8px 28px;
+  padding: 8px 20px 15px;
   background: #ddd url("form_bg.jpg") center / cover;
   border: 1px solid #bbb;
   box-shadow: 0 3px 8px #999;
@@ -66,17 +89,17 @@ h3 span, h4 { color: #8b1518; }
   position: absolute;
   top: 0;
   left: 0;
+  padding: 8px;
   background: #8b1518;
   color: #fff;
   font: bold 20px Georgia, serif;
-  padding: 8px;
 }
-.question h2 { margin-left: 150px; font: bold 20px/1.3 Arial, sans-serif; }
-.question h2 span { color: #17365d; font-size: 32px; font-weight: bold; }
-.intro { margin: 8px 0; font-size: 18px; }
+.question h2 { margin-left: 150px; font: bold 17px/1.3 Arial, sans-serif; color: #222; }
+.question h2 span { color: #17365d; font-size: 28px; }
+.intro { margin: 8px 0; font-size: 14px; }
 
 .fields { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.inputs { flex: 1; min-width: 0; max-width: 230px; }
+.inputs { flex: 1; max-width: 230px; }
 .inputs label {
   display: flex;
   justify-content: flex-end;
@@ -86,8 +109,8 @@ h3 span, h4 { color: #8b1518; }
   font-size: 11px;
   font-weight: bold;
 }
-.inputs input { width: calc(100% - 55px); min-width: 0; height: 22px; border: 1px solid #aaa; padding: 0 5px; }
-.confidential { flex: 0 1 140px; min-width: 0; transform: rotate(8deg); margin-right: 10px; }
+.inputs input { width: 170px; max-width: 75%; height: 22px; padding: 0 5px; border: 1px solid #aaa; }
+.confidential { width: 140px; margin-right: 10px; transform: rotate(8deg); }
 
 textarea {
   display: block;
@@ -96,8 +119,8 @@ textarea {
   margin-top: 10px;
   padding: 6px;
   border: 1px solid #aaa;
-  resize: vertical;
   font-family: inherit;
+  resize: vertical;
 }
 .form-bottom {
   display: flex;
@@ -105,49 +128,61 @@ textarea {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 25px;
-  font-size: 14px;
+  margin-top: 12px;
 }
+.form-bottom em { font: italic 12px Georgia, serif; color: #555; }
+.form-bottom .btn { font-size: 17px; }
 
-/* ---------- Buttons ---------- */
+/* =================================
+   5. BUTTONS
+================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 8px 14px;
   border: 0;
   background: linear-gradient(#c01519, #8b0a0d);
   color: #fff;
   font: bold 20px Arial, sans-serif;
-  padding: 10px 14px;
-  cursor: pointer;
   box-shadow: 2px 6px 4px #888;
+  cursor: pointer;
 }
 .btn:hover { background: #650000; }
 .btn.small { font-size: 14px; padding: 5px 10px; }
 .btn.tiny { font-size: 12px; padding: 3px 8px; }
-.btn-line { border-top: 2px solid #bbb; text-align: right; padding-right: 20px; margin-top: 10px; }
 
-/* ---------- Three columns ---------- */
+/* Grey line above each small button */
+.btn-line { margin-top: 10px; padding-right: 20px; border-top: 2px solid #bbb; text-align: right; }
+
+/* =================================
+   6. THREE COLUMNS
+================================= */
 .features {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   padding: 0 30px;
 }
-.col { min-width: 0; padding: 0 18px; }
-.col + .col { border-left: 1px solid #ddd; }
+.col { padding: 0 18px; }
+.col + .col { border-left: 1px solid #ddd; }    /* divider between columns */
+
 .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.row > img { flex: 0 1 auto; min-width: 0; max-width: 40%; object-fit: contain; }
+.row > img { max-width: 40%; }
+.text { flex: 1; }
+
 .dui h4 { font-size: 14px; margin-bottom: 10px; }
 .dui p { margin-bottom: 12px; }
-.box + .box { border-top: 1px solid #ddd; margin-top: 12px; padding-top: 12px; }
-.text { flex: 1; min-width: 0; }
-.badges { display: flex; justify-content: space-around; align-items: center; gap: 0; margin: 10px 20px 0 0; }
-.badges img { min-width: 0; max-width: 45%; }
+.box + .box { margin-top: 12px; padding-top: 12px; border-top: 1px solid #ddd; }
+
+.badges { display: flex; justify-content: space-around; align-items: center; margin-top: 10px; }
+.badges img { max-width: 45%; }
 
 .break { margin: 20px 0; }
 .break img { width: 100%; height: 10px; }
 
-/* ---------- Main area ---------- */
+/* =================================
+   7. MAIN AREA (left menu, text, right sidebar)
+================================= */
 .content {
   display: grid;
   grid-template-columns: 215px minmax(0, 1fr) 160px;
@@ -155,73 +190,96 @@ textarea {
   padding: 10px 30px 30px;
 }
 
-.area { display: flex; min-height: 56px; margin-bottom: 10px; box-shadow: 0 3px 6px #aaa; }
-.area img { flex: 0 0 9px; width: 9px; height: auto; background: #7a0f12; font-size: 0; }
-.area div { flex: 1; min-width: 0; background: #808080; color: #fff; padding: 7px 10px; }
+/* Practice area boxes */
+.area {
+  display: block;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  background: #808080;
+  border-left: 9px solid #7a0f12;    /* the red bar */
+  color: #fff;
+  box-shadow: 0 3px 6px #aaa;
+}
+.area:hover { background: #666; }
 .area strong { display: block; font-size: 16px; }
-.area small { display: block; text-align: right; font-weight: bold; font-size: 11px; }
+.area small { display: block; text-align: right; font-size: 11px; font-weight: bold; }
 .area small b { color: #8b0a0d; }
-.area:hover div { background: #666; }
 
-.menu-area { padding: 55px 70px; font-size: 20px; font-weight: bold; color: #bbb; }
+.learn-title { margin-top: 20px; }
+.menu-area { padding: 30px 70px; font-size: 20px; font-weight: bold; color: #bbb; }
 
-.main { min-width: 0; overflow-wrap: break-word; }
 .main h1 { font-size: 22px; color: #444; margin-bottom: 15px; }
 .main p { line-height: 1.8; color: #555; }
 
+/* Right sidebar */
 .widget { margin-bottom: 25px; }
 .widget h3 { font-size: 18px; }
 .widget .btn-line { padding-right: 10px; }
-.badge { margin: 0 auto 18px; }
-.follow { text-align: center; border-bottom: 2px solid #454242; padding-bottom: 8px; }
+
+.right-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.follow { padding: 8px; border-bottom: 2px solid #454242; text-align: center; }
 .social { display: flex; justify-content: space-between; padding: 5px 4px; }
 
-.footer { height: 50px; background: #555; border-top: 10px solid #7a0f12; }
+/* =================================
+   8. FOOTER
+================================= */
+.footer { height: 20px; background: #555; border-top: 10px solid #7a0f12; }
 
 /* =================================
-   TABLET (900px and below)
+   9. TABLET (900px and below)
 ================================= */
 @media (max-width: 900px) {
-  .header { padding-right: 15px; }
-  .nav { justify-content: center; padding: 0; }
+  .header { padding: 10px 20px; }
+  .call-number { font-size: 32px; }
 
-  .hero { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: auto; padding: 20px; }
+  .nav-inner { justify-content: center; padding: 0; }
 
-  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 25px; padding: 0 15px; }
+  /* Banner on top, form below, both full width */
+  .hero { grid-template-columns: 1fr; padding: 20px; }
+  .banner img { height: auto; }
+
+  /* Two columns, certificates go full width underneath */
+  .features { grid-template-columns: 1fr 1fr; row-gap: 25px; padding: 0 15px; }
   .certificates {
     grid-column: 1 / -1;
-    border-top: 1px solid #ddd;
     padding-top: 20px;
+    border-top: 1px solid #ddd;
     text-align: center;
   }
-  .col + .col.certificates { border-left: 0; }
-  .badges { justify-content: center; }
-  .certificates .btn-line { text-align: center; padding-right: 0; }
+  .col + .certificates { border-left: 0; }
+  .badges { justify-content: center; gap: 30px; }
+  .certificates .btn-line { padding-right: 0; text-align: center; }
 
-  .content { grid-template-columns: 215px minmax(0, 1fr); padding: 10px 20px 30px; gap: 25px; }
-  .menu-area { padding: 30px; }
-  .right {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-content: start;
-    align-items: center;
-    gap: 15px;
-  }
+  /* Page text first, then practice areas in a 2 x 2 grid (no empty gap) */
+  .content { grid-template-columns: 1fr; padding: 10px 20px 30px; }
+  .main { order: -1; }
+  .left { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .left h3, .menu-area { grid-column: 1 / -1; margin-bottom: 0; }
+  .area { margin-bottom: 0; }
+  .menu-area { padding: 10px 30px; }
+
+  /* Sidebar: 3 widgets in a row, then badges + Follow Us in a row */
+  .right { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 20px; }
   .widget { align-self: stretch; margin-bottom: 0; }
-  .follow, .social { grid-column: 1 / -1; }
-  .social { justify-content: center; gap: 20px; }
+  .right-badges { grid-column: span 2; flex-direction: row; justify-content: space-around; margin: 0; }
+  .social { justify-content: center; gap: 15px; }
 }
 
 /* =================================
-   MOBILE (600px and below)
+   10. MOBILE (600px and below)
 ================================= */
 @media (max-width: 600px) {
   .header { flex-direction: column; padding: 15px; }
-  .header > a { flex: none; width: 100%; max-width: 320px; }
+  .logo { flex: none; width: 100%; max-width: 320px; }
 
-  /* 3 x 2 menu: no JavaScript needed */
-  .nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+  /* Menu as a 3 x 2 grid of buttons */
+  .nav-inner { display: grid; grid-template-columns: repeat(3, 1fr); }
   .nav a {
     display: flex;
     justify-content: center;
@@ -230,43 +288,48 @@ textarea {
     padding: 8px 4px;
     font-size: 13px;
     text-align: center;
-    border: solid #ffffff30;
-    border-width: 0 1px 1px 0;
+    border-right: 1px solid #ffffff30;
+    border-bottom: 1px solid #ffffff30;
   }
 
   .hero { padding: 15px; }
   .question { padding: 15px; }
 
-  /* 16px stops iPhones zooming in when a field is tapped */
+  /* 16px text stops iPhones zooming in when typing */
   .inputs input, textarea { font-size: 16px; }
   .inputs input { height: 34px; }
   textarea { height: 90px; }
 
-  .features, .content { grid-template-columns: minmax(0, 1fr); }
+  /* Everything in one column */
+  .features, .left, .right { grid-template-columns: 1fr; }
   .features { row-gap: 0; }
   .col { padding: 20px 5px; }
   .col + .col { border-left: 0; border-top: 1px solid #ddd; }
 
-  /* Practice areas stay in the left block; page text shows first */
-  .main { order: -1; }
+  .content { padding: 10px 15px 25px; }
   .menu-area { text-align: center; }
 
-  .right { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .widget { grid-column: 1 / -1; }
-  .footer { height: 40px; }
+  .right-badges { grid-column: auto; justify-content: center; gap: 30px; }
+  .follow-box { width: 100%; max-width: 260px; margin: 0 auto; }
 }
 
 /* =================================
-   SMALL PHONES (480px and below)
+   11. SMALL PHONES (480px and below)
 ================================= */
 @media (max-width: 480px) {
+  .call-number { font-size: 28px; }
+
   .tag { position: static; display: inline-block; margin: -15px 0 10px -15px; }
   .question h2 { margin-left: 0; text-align: center; }
 
+  /* Form fields stack, stamp goes underneath */
   .fields { flex-direction: column; align-items: stretch; }
   .inputs { max-width: none; }
-  .confidential { flex: none; align-self: center; width: 120px; margin: 5px 0; }
+  .inputs input { width: 100%; max-width: none; }
+  .confidential { align-self: center; width: 120px; margin: 5px 0; }
 
-  .form-bottom { flex-direction: column; align-items: stretch; text-align: center; }
-  .form-bottom .btn { justify-content: center; }
+  .form-bottom { flex-direction: column; text-align: center; }
+  .form-bottom .btn { width: 100%; justify-content: center; }
+
+  .right-badges img { max-width: 40%; }
 }
